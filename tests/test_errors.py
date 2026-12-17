@@ -4,6 +4,12 @@ from pocket_units import UnitError, convert
 
 
 class ErrorTests(unittest.TestCase):
+    def test_rejects_non_finite_values(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                with self.assertRaises(UnitError):
+                    convert(value, "km", "mi")
+
     def test_suggestion(self):
         with self.assertRaises(UnitError) as cm:
             convert(1, "kilomter", "mi")
