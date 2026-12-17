@@ -7,10 +7,19 @@ from pocket_units.cli import main
 
 
 class TemperatureTests(unittest.TestCase):
-    def test_readme_example(self):
-        with redirect_stdout(StringIO()) as output:
-            self.assertEqual(main(["100", "F", "C"]), 0)
-        self.assertEqual(output.getvalue(), "100 °F = 37.7778 °C\n")
+    def test_cli_temperature_examples(self):
+        cases = [
+            (["100", "F", "C"], "100 °F = 37.7778 °C"),
+            (["-40", "C", "F"], "-40 °C = -40 °F"),
+            (["-40", "F", "C"], "-40 °F = -40 °C"),
+            (["0", "K", "C"], "0 K = -273.15 °C"),
+            (["-459.67", "F", "K"], "-459.67 °F = 0 K"),
+        ]
+        for args, expected in cases:
+            with self.subTest(args=args):
+                with redirect_stdout(StringIO()) as output:
+                    self.assertEqual(main(args), 0)
+                self.assertEqual(output.getvalue(), expected + "\n")
 
     def test_equivalent_readings(self):
         for readings in ({"C": 0, "F": 32, "K": 273.15},
