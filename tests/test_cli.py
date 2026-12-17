@@ -17,6 +17,8 @@ class CliTests(unittest.TestCase):
             (["1", "m"], 2, "usage:"),
             (["1", "m", "to", "km"], 2, "usage:"),
             (["abc", "m", "km"], 1, "abc"),
+            (["nan", "m", "km"], 1, "value must be a finite number"),
+            (["inf", "m", "km"], 1, "value must be a finite number"),
             (["1", "m", "kilomter"], 1, "did you mean 'kilometer'"),
             (["1", "kg", "s"], 1, "cannot convert mass"),
         ]

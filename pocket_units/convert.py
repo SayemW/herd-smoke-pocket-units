@@ -1,4 +1,5 @@
 import difflib
+import math
 
 from .tables import FACTORS, ALIASES, TEMPERATURE
 
@@ -29,6 +30,8 @@ def _find(unit):
 
 
 def convert(value, src, dst):
+    if not math.isfinite(value):
+        raise UnitError("value must be a finite number")
     cat_s, src = _find(src)
     cat_d, dst = _find(dst)
     if cat_s != cat_d:
