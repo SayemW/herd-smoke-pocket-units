@@ -15,3 +15,8 @@ ALIASES = {"kilometre": "km", "kilometer": "km", "mile": "mi", "miles": "mi",
            "meter": "m", "metre": "m", "feet": "ft", "foot": "ft",
            "pound": "lb", "pounds": "lb", "kilogram": "kg", "gram": "g",
            "liter": "l", "litre": "l", "hour": "h", "second": "s"}
+
+# Reading on each scale at 0 °C, and scale units per degree Celsius.
+TEMPERATURE = {"c": (0.0, 1.0), "f": (32.0, 1.8), "k": (273.15, 1.0)}
+ALIASES.update({"celsius": "c", "fahrenheit": "f", "kelvin": "k",
+                "°c": "c", "°f": "f"})
