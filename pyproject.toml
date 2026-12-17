@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocket-units"
+version = "0.1.0"
+description = "A tiny command-line unit converter"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+
+[project.scripts]
+units = "pocket_units.cli:main"
+
+[tool.setuptools]
+packages = ["pocket_units"]
