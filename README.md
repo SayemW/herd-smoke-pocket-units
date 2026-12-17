@@ -17,3 +17,18 @@ What it should do, to start with:
 - install with `pip install .` and run as `units`
 
 License: MIT.
+
+## Usage
+
+```
+pip install .
+units VALUE FROM TO
+```
+
+Units can be given by symbol or name (`km`, `kilometre`, `°F`, `fahrenheit`).
+Run the tests with `python -m unittest`. Unknown units get a suggestion:
+
+```
+$ units 1 kilomter mi
+error: unknown unit: 'kilomter' (did you mean 'kilometer'?)
+```
