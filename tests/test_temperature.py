@@ -1,9 +1,17 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 
 from pocket_units import UnitError, convert
+from pocket_units.cli import main
 
 
 class TemperatureTests(unittest.TestCase):
+    def test_readme_example(self):
+        with redirect_stdout(StringIO()) as output:
+            self.assertEqual(main(["100", "F", "C"]), 0)
+        self.assertEqual(output.getvalue(), "100 °F = 37.7778 °C\n")
+
     def test_equivalent_readings(self):
         for readings in ({"C": 0, "F": 32, "K": 273.15},
                          {"celsius": 100, "Fahrenheit": 212, "kelvin": 373.15},
