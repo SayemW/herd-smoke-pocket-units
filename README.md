@@ -32,3 +32,17 @@ Run the tests with `python -m unittest`. Unknown units get a suggestion:
 $ units 1 kilomter mi
 error: unknown unit: 'kilomter' (did you mean 'kilometer'?)
 ```
+
+## Supported units
+
+| Category | Symbols |
+| --- | --- |
+| Length | µm (or um), mm, cm, m, km, in, ft, yd, mi |
+| Mass | mg, g, kg, oz, lb |
+| Volume | mL, L, pt, qt, gal |
+| Time | ms, s, min, h, d, wk |
+| Temperature | C (°C), F (°F), K |
+
+Symbols and names are case-insensitive. Most names accept singular and
+plural forms, including US and UK spellings such as `meters` and `metres`.
+Pints, quarts and gallons use US liquid measures.

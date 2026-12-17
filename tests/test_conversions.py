@@ -6,6 +6,13 @@ from pocket_units import convert
 class ConversionTests(unittest.TestCase):
     def test_known_equivalents_in_both_directions(self):
         cases = [
+            (1000, "µm", 1, "millimetre"),
+            (25400, "micrometers", 1, "inches"),
+            (1000, "milligrams", 1, "g"),
+            (1, "gallon", 4, "quarts"),
+            (2, "pints", 1, "qt"),
+            (1, "week", 168, "hrs"),
+            (1, "second", 1000, "ms"),
             (1, "Mile", 5280, "feet"),
             (2.5, "kilometre", 250000, "cm"),
             (1, "pound", 453.59237, "gram"),
