@@ -46,3 +46,9 @@ error: unknown unit: 'kilomter' (did you mean 'kilometer'?)
 Symbols and names are case-insensitive. Most names accept singular and
 plural forms, including US and UK spellings such as `meters` and `metres`.
 Pints, quarts and gallons use US liquid measures.
+
+## Supported Python versions
+
+Python 3.8 or newer (`requires-python = ">=3.8"`). The test suite was run with
+`python -m unittest` on Python 3.8, 3.9 and 3.13 (via `uv run --python X --no-project`)
+and passes on all three.
